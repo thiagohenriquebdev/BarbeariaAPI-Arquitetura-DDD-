@@ -1,0 +1,95 @@
+package com.barbearia.domain.entity.produto;
+
+import com.barbearia.domain.entity.categoria.Categoria;
+import com.barbearia.domain.entity.categoria.CategoriaId;
+import com.barbearia.domain.exception.ProdutoException;
+
+public class Produto {
+	
+
+	private ProdutoId id;
+	private String nome;
+	private double valor;
+	private int quantidade;
+	private CategoriaId categoriaId;
+	
+	
+
+	public Produto(String nome, double valor, int quantidade, CategoriaId categoriaId) {
+		
+		this(new ProdutoId(),nome,valor,quantidade,categoriaId);
+	}
+
+
+
+	public Produto(ProdutoId id,String nome,double valor , int quantidade,CategoriaId categoriaId) {
+		super();
+		
+		if (nome == null || nome.isBlank()) {
+			throw new ProdutoException("Nome Nao Pode Ser Nullo !!!");
+		}
+		
+		if (categoriaId == null) {
+			throw new ProdutoException("Categoria e Obrigatorio !!!");
+		}
+		
+		if (valor <= 0) {
+			throw new ProdutoException("Valor do produto nao pode ser negativo ou menor que 0.00");
+		}
+		
+		if (quantidade <=0) {
+			throw new ProdutoException("Quantidade nao pode ser negativo ou menor que 0.00");
+		}
+		
+		this.id =id;
+		this.nome = nome;
+		this.valor=valor;
+		this.quantidade=quantidade;
+		this.categoriaId = categoriaId;
+	}
+	
+	
+
+	public ProdutoId getId() {
+		return id;
+	}
+
+	public void setId(ProdutoId id) {
+		this.id = id;
+	}
+
+	public String getNome() {
+		return nome;
+	}
+
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
+	
+	public double getValor() {
+		return valor;
+	}
+
+	public void setValor(double valor) {
+		this.valor = valor;
+	}
+
+	public int getQuantidade() {
+		return quantidade;
+	}
+
+	public void setQuantidade(int quantidade) {
+		this.quantidade = quantidade;
+	}
+
+	public CategoriaId getCategoriaId() {
+		return categoriaId;
+	}
+
+
+
+	public void setCategoriaId(CategoriaId categoriaId) {
+		this.categoriaId = categoriaId;
+	}
+
+}
