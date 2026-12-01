@@ -1,6 +1,5 @@
 package com.barbearia.domain.entity.produto;
 
-import com.barbearia.domain.entity.categoria.Categoria;
 import com.barbearia.domain.entity.categoria.CategoriaId;
 import com.barbearia.domain.exception.ProdutoException;
 
@@ -12,8 +11,7 @@ public class Produto {
 	private double valor;
 	private int quantidade;
 	private CategoriaId categoriaId;
-	
-	
+
 
 	public Produto(String nome, double valor, int quantidade, CategoriaId categoriaId) {
 		

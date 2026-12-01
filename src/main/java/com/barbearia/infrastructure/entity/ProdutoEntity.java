@@ -21,18 +21,18 @@ public class ProdutoEntity {
 	
 	@ManyToOne
 	@JoinColumn(name = "categoria_id")
-	private CategoriaEntity categoriaEntity;
+	private CategoriaEntity categoria;
 
 	public ProdutoEntity() {
 	}
 
-	public ProdutoEntity(UUID id, String nome, double valor, int quantidade, CategoriaEntity categoriaEntity) {
+	public ProdutoEntity(UUID id, String nome, double valor, int quantidade, CategoriaEntity categoria) {
 		super();
 		this.id = id;
 		this.nome = nome;
 		this.valor = valor;
 		this.quantidade = quantidade;
-		this.categoriaEntity = categoriaEntity;
+		this.categoria = categoria;
 	}
 
 	public UUID getId() {
@@ -67,13 +67,14 @@ public class ProdutoEntity {
 		this.quantidade = quantidade;
 	}
 
-	public CategoriaEntity getCategoriaEntity() {
-		return categoriaEntity;
+	public CategoriaEntity getCategoria() {
+		return categoria;
 	}
 
-	public void setCategoriaEntity(CategoriaEntity categoriaEntity) {
-		this.categoriaEntity = categoriaEntity;
+	public void setCategoria(CategoriaEntity categoria) {
+		this.categoria = categoria;
 	}
+	
 	
 	
 	

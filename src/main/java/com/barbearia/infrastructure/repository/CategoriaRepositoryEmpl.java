@@ -1,0 +1,56 @@
+package com.barbearia.infrastructure.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Repository;
+
+import com.barbearia.domain.entity.categoria.Categoria;
+import com.barbearia.domain.entity.categoria.CategoriaId;
+import com.barbearia.domain.entity.categoria.CategoriaRepository;
+import com.barbearia.infrastructure.entity.CategoriaEntity;
+import com.barbearia.infrastructure.mapper.CategoriaMapper;
+
+@Repository
+public class CategoriaRepositoryEmpl implements CategoriaRepository{
+	
+	private final CategoriaJpaRepository repository;
+	private final CategoriaMapper mapper;
+	
+	public CategoriaRepositoryEmpl(CategoriaJpaRepository repository, CategoriaMapper mapper) {
+		super();
+		this.repository = repository;
+		this.mapper = mapper;
+	}
+	
+	@Override
+	public Optional<Categoria> findById(CategoriaId id) {
+		return repository.findById(id.valor()).map(mapper::toDomain);
+	}
+	
+	@Override
+	public List<Categoria> findAll() {
+		return repository.findAll().stream().map(mapper::toDomain).toList();
+	}
+	
+	@Override
+	public Categoria insert(Categoria obj) {
+		
+		CategoriaEntity categoria =mapper.toEntity(obj);
+		
+		CategoriaEntity salvar = repository.save(categoria);
+		
+		return mapper.toDomain(salvar);
+		
+	}
+	
+	@Override
+	public void remove(CategoriaId id) {
+		
+		 repository.deleteById(id.valor());
+		
+	}
+	
+	
+
+}

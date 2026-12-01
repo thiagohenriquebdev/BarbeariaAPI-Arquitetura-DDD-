@@ -2,7 +2,6 @@ package com.barbearia.infrastructure.mapper;
 
 import org.springframework.stereotype.Component;
 
-import com.barbearia.domain.entity.categoria.Categoria;
 import com.barbearia.domain.entity.categoria.CategoriaId;
 import com.barbearia.domain.entity.produto.Produto;
 import com.barbearia.domain.entity.produto.ProdutoId;
@@ -21,21 +20,20 @@ public class ProdutoMapper {
 		entity.setNome(obj.getNome());
 		entity.setValor(obj.getValor());
 		entity.setQuantidade(obj.getQuantidade());
-		entity.setCategoriaEntity(categoria);
+		entity.setCategoria(categoria);
 		
 		return entity;
 		
 	}
 	
 	public  Produto toDomain(ProdutoEntity entity) {
-		
-		
+
 		return new Produto(new ProdutoId(entity.getId())
 				,entity.getNome()
 				,entity.getValor()
-				,entity.getQuantidade()
-				,new CategoriaId(entity.getCategoriaEntity().getId()));
-
+				,entity.getQuantidade()		
+				,new CategoriaId(entity.getCategoria().getId()));		
+				
 	}
 
 }

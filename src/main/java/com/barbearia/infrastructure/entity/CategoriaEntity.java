@@ -1,7 +1,7 @@
 package com.barbearia.infrastructure.entity;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import jakarta.persistence.Entity;
@@ -18,18 +18,22 @@ public class CategoriaEntity {
 
 	private String nome;
 	
-	@OneToMany
-	private Set<ProdutoEntity> produto = new HashSet<>();
+	@OneToMany (mappedBy = "categoria")
+	private List<ProdutoEntity> produto = new ArrayList<>();
 	
 	public CategoriaEntity() {
 	}
 	
-	public CategoriaEntity(UUID id, String nome, Set<ProdutoEntity> produto) {
+	
+
+	public CategoriaEntity(UUID id, String nome, List<ProdutoEntity> produto) {
 		super();
 		this.id = id;
 		this.nome = nome;
 		this.produto = produto;
 	}
+
+
 
 	public UUID getId() {
 		return id;
@@ -47,13 +51,17 @@ public class CategoriaEntity {
 		this.nome = nome;
 	}
 
-	public Set<ProdutoEntity> getProduto() {
+
+
+	public List<ProdutoEntity> getProduto() {
 		return produto;
 	}
 
-	public void setProduto(Set<ProdutoEntity> produto) {
+	public void setProduto(List<ProdutoEntity> produto) {
 		this.produto = produto;
 	}
+
+	
 	
 	
 }

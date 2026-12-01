@@ -8,4 +8,5 @@ import com.barbearia.infrastructure.entity.CategoriaEntity;
 
 public interface CategoriaJpaRepository extends JpaRepository<CategoriaEntity,UUID> {
 
+	
 }

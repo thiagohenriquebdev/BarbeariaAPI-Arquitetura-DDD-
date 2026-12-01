@@ -1,15 +1,16 @@
 package com.barbearia.domain.entity.categoria;
 
+import java.util.List;
+import java.util.Optional;
+
 public interface CategoriaRepository {
 
 	
-	Categoria findById(CategoriaId id);
+	Optional<Categoria> findById(CategoriaId id);
 	
-	Categoria findAll();
+	List<Categoria> findAll();
 	
-	Categoria salvar(Categoria categoria);
-	
-	Categoria update (CategoriaId id, Categoria obj);
+	Categoria insert(Categoria categoria);
 	
 	void remove (CategoriaId id);
 }
