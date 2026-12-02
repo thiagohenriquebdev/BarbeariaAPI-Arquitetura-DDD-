@@ -1,4 +1,4 @@
-package com.barbearia.infrastructure.repository;
+package com.barbearia.infrastructure.repository.produto;
 
 import java.util.List;
 import java.util.Optional;
@@ -8,10 +8,11 @@ import org.springframework.stereotype.Repository;
 
 import com.barbearia.domain.entity.produto.Produto;
 import com.barbearia.domain.entity.produto.ProdutoId;
-import com.barbearia.domain.entity.produto.ProdutoRepository;
+import com.barbearia.domain.repository.ProdutoRepository;
 import com.barbearia.infrastructure.entity.CategoriaEntity;
 import com.barbearia.infrastructure.entity.ProdutoEntity;
 import com.barbearia.infrastructure.mapper.ProdutoMapper;
+import com.barbearia.infrastructure.repository.categoria.CategoriaJpaRepository;
 
 @Repository
 public class ProdutoRepositoryEmpl implements ProdutoRepository {

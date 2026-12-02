@@ -1,4 +1,4 @@
-package com.barbearia.infrastructure.repository;
+package com.barbearia.infrastructure.repository.produto;
 
 import java.util.UUID;
 

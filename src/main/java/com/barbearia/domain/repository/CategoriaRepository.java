@@ -1,7 +1,10 @@
-package com.barbearia.domain.entity.categoria;
+package com.barbearia.domain.repository;
 
 import java.util.List;
 import java.util.Optional;
+
+import com.barbearia.domain.entity.categoria.Categoria;
+import com.barbearia.domain.entity.categoria.CategoriaId;
 
 public interface CategoriaRepository {
 

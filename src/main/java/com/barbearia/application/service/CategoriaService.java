@@ -8,8 +8,8 @@ import com.barbearia.application.dto.request.CategoriaRequest;
 import com.barbearia.application.dto.response.CategoriaResponse;
 import com.barbearia.domain.entity.categoria.Categoria;
 import com.barbearia.domain.entity.categoria.CategoriaId;
-import com.barbearia.domain.entity.categoria.CategoriaRepository;
 import com.barbearia.domain.exception.CategoriaException;
+import com.barbearia.domain.repository.CategoriaRepository;
 
 @Service
 public class CategoriaService {

@@ -23,8 +23,6 @@ public class CategoriaEntity {
 	
 	public CategoriaEntity() {
 	}
-	
-	
 
 	public CategoriaEntity(UUID id, String nome, List<ProdutoEntity> produto) {
 		super();
