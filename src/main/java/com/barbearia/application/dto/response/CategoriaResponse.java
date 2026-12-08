@@ -2,7 +2,7 @@ package com.barbearia.application.dto.response;
 
 import java.util.UUID;
 
-import com.barbearia.domain.entity.categoria.Categoria;
+import com.barbearia.domain.model.categoria.Categoria;
 
 public record CategoriaResponse(String nome,
 								UUID categoriaId) {

@@ -1,27 +1,37 @@
 package com.barbearia.application.usecase.cliente;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import com.barbearia.application.dto.request.ClienteRequest;
-import com.barbearia.domain.entity.atendimento.AtendimentoId;
-import com.barbearia.domain.entity.cliente.Cliente;
+import com.barbearia.application.dto.response.AtendimentoResponse;
+import com.barbearia.domain.model.atendimento.Atendimento;
+import com.barbearia.domain.model.cliente.Cliente;
+import com.barbearia.domain.repository.AtendimentoRepository;
 import com.barbearia.domain.repository.ClienteRepository;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class CadastrarCliente {
 	
-	private final ClienteRepository repository;
+	private final ClienteRepository clienteRepository;
+	private final AtendimentoRepository atendimentoRepository;
 
-	public CadastrarCliente(ClienteRepository repository) {
+	public CadastrarCliente(ClienteRepository clienteRepository,AtendimentoRepository atendimentoRepository) {
 		super();
-		this.repository = repository;
+		this.clienteRepository = clienteRepository;
+		this.atendimentoRepository=atendimentoRepository;
 	}
 	
-	public Cliente insert(ClienteRequest obj) {
+	@Transactional
+	public AtendimentoResponse insert(@RequestBody ClienteRequest obj) {
 		
-		Cliente cliente = new Cliente(obj.nome());
+		Cliente cliente = clienteRepository.insert(new Cliente(obj.nome()));
 		
-		return repository.insert(cliente);
+		Atendimento atendimento = atendimentoRepository.salvar(new Atendimento(cliente.getId()));
+		
+		return new AtendimentoResponse(atendimento.getId().id(), cliente.getNome(),atendimento.getDataChegada());
 	}
 
 }

@@ -2,7 +2,7 @@ package com.barbearia.application.dto.response;
 
 import java.util.UUID;
 
-import com.barbearia.domain.entity.produto.Produto;
+import com.barbearia.domain.model.produto.Produto;
 
 public record ProdutoResponse (String nome,
 							   double valor,

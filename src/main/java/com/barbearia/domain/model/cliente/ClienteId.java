@@ -1,4 +1,4 @@
-package com.barbearia.domain.entity.cliente;
+package com.barbearia.domain.model.cliente;
 
 import java.util.Objects;
 import java.util.UUID;

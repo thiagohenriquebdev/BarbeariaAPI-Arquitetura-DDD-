@@ -1,9 +1,13 @@
-package com.barbearia.domain.entity.atendimento;
+package com.barbearia.domain.model.atendimento;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
-import com.barbearia.domain.entity.cliente.ClienteId;
 import com.barbearia.domain.enums.StatusAtendimento;
+import com.barbearia.domain.exception.DomainException;
+import com.barbearia.domain.model.cliente.ClienteId;
+import com.barbearia.domain.model.produto.ProdutoId;
 
 public class Atendimento {
 
@@ -11,8 +15,10 @@ public class Atendimento {
 	private Instant dataChegada;
 	private Instant dataAtendimento;
 	private Instant terminioAtendimento;
+	
 	private StatusAtendimento statusAtendimento;
 	private ClienteId clienteId;
+	private List<ItemAtendimento> items = new ArrayList<>();
 	
 	public Atendimento(AtendimentoId id,ClienteId clienteId, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
 			StatusAtendimento statusAtendimento) {
@@ -77,6 +83,30 @@ public class Atendimento {
 		this.statusAtendimento = statusAtendimento;
 	}
 	
+	public void AdicionarProduto(ProdutoId produtoId,int quantidade ,double valor_unitario) {
+		
+		items.add(new ItemAtendimento(produtoId, quantidade, valor_unitario));
+		
+	}
 	
+	public void cancelar() {
+		if(statusAtendimento != StatusAtendimento.AGUARDANDO_FILA) {
+		 throw new  DomainException("So Pode Cancelar quem esta na fila");
+		}
+		
+		this.statusAtendimento=StatusAtendimento.CANCELADO;
+	}
+	
+	public List<ItemAtendimento> getItems() {
+		return items;
+	}
+
+	public void setItems(List<ItemAtendimento> items) {
+		this.items = items;
+	}
+
+	public double getTotal() {
+		return items.stream().mapToDouble(ItemAtendimento::getSubTotal).sum();
+	}
 
 }

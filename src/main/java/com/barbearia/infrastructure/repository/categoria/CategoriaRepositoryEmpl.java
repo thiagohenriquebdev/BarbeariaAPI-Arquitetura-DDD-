@@ -5,8 +5,8 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
 
-import com.barbearia.domain.entity.categoria.Categoria;
-import com.barbearia.domain.entity.categoria.CategoriaId;
+import com.barbearia.domain.model.categoria.Categoria;
+import com.barbearia.domain.model.categoria.CategoriaId;
 import com.barbearia.domain.repository.CategoriaRepository;
 import com.barbearia.infrastructure.entity.CategoriaEntity;
 import com.barbearia.infrastructure.mapper.CategoriaMapper;

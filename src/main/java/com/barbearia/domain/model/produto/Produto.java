@@ -1,7 +1,7 @@
-package com.barbearia.domain.entity.produto;
+package com.barbearia.domain.model.produto;
 
-import com.barbearia.domain.entity.categoria.CategoriaId;
 import com.barbearia.domain.exception.ProdutoException;
+import com.barbearia.domain.model.categoria.CategoriaId;
 
 public class Produto {
 	

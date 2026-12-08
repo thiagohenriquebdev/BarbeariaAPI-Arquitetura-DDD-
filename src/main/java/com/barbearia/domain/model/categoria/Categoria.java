@@ -1,4 +1,4 @@
-package com.barbearia.domain.entity.categoria;
+package com.barbearia.domain.model.categoria;
 
 import java.util.UUID;
 

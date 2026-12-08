@@ -2,9 +2,9 @@ package com.barbearia.infrastructure.mapper;
 
 import org.springframework.stereotype.Component;
 
-import com.barbearia.domain.entity.categoria.CategoriaId;
-import com.barbearia.domain.entity.produto.Produto;
-import com.barbearia.domain.entity.produto.ProdutoId;
+import com.barbearia.domain.model.categoria.CategoriaId;
+import com.barbearia.domain.model.produto.Produto;
+import com.barbearia.domain.model.produto.ProdutoId;
 import com.barbearia.infrastructure.entity.CategoriaEntity;
 import com.barbearia.infrastructure.entity.ProdutoEntity;
 

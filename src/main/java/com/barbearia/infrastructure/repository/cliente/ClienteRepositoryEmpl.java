@@ -6,10 +6,9 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Repository;
 
-import com.barbearia.domain.entity.cliente.Cliente;
-import com.barbearia.domain.entity.cliente.ClienteId;
+import com.barbearia.domain.model.cliente.Cliente;
+import com.barbearia.domain.model.cliente.ClienteId;
 import com.barbearia.domain.repository.ClienteRepository;
-import com.barbearia.infrastructure.entity.AtendimentoEntity;
 import com.barbearia.infrastructure.entity.ClienteEntity;
 import com.barbearia.infrastructure.mapper.ClienteMapper;
 import com.barbearia.infrastructure.repository.atendimento.AtendimentoJpaRepository;
@@ -55,9 +54,9 @@ public class ClienteRepositoryEmpl implements ClienteRepository {
 	}
 	
 	@Override
-	public void remove(ClienteId id) {
+	public void remove(UUID id) {
 		
-		clienteRepository.deleteById(id.id());
+		clienteRepository.deleteById(id);
 	
 	}
 }

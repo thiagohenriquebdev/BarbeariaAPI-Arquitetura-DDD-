@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.barbearia.domain.entity.cliente.Cliente;
+import com.barbearia.domain.model.cliente.Cliente;
 import com.barbearia.domain.repository.ClienteRepository;
 
 @Service

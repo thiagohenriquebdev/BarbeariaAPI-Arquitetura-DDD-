@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.barbearia.application.dto.request.CategoriaRequest;
 import com.barbearia.application.dto.response.CategoriaResponse;
 import com.barbearia.application.service.CategoriaService;
-import com.barbearia.domain.entity.categoria.Categoria;
+import com.barbearia.domain.model.categoria.Categoria;
 
 @RestController
 @RequestMapping ("/categoria")

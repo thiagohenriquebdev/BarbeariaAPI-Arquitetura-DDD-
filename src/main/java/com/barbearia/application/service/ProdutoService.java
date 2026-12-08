@@ -6,10 +6,10 @@ import org.springframework.stereotype.Service;
 
 import com.barbearia.application.dto.request.ProdutoRequest;
 import com.barbearia.application.dto.response.ProdutoResponse;
-import com.barbearia.domain.entity.categoria.CategoriaId;
-import com.barbearia.domain.entity.produto.Produto;
-import com.barbearia.domain.entity.produto.ProdutoId;
 import com.barbearia.domain.exception.ProdutoException;
+import com.barbearia.domain.model.categoria.CategoriaId;
+import com.barbearia.domain.model.produto.Produto;
+import com.barbearia.domain.model.produto.ProdutoId;
 import com.barbearia.domain.repository.ProdutoRepository;
 
 @Service

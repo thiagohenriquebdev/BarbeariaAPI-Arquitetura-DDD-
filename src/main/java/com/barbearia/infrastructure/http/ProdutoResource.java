@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.barbearia.application.dto.request.ProdutoRequest;
 import com.barbearia.application.dto.response.ProdutoResponse;
 import com.barbearia.application.service.ProdutoService;
-import com.barbearia.domain.entity.produto.Produto;
+import com.barbearia.domain.model.produto.Produto;
 
 
 @RestController

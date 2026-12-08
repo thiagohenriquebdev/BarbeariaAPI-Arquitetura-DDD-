@@ -6,8 +6,8 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Repository;
 
-import com.barbearia.domain.entity.produto.Produto;
-import com.barbearia.domain.entity.produto.ProdutoId;
+import com.barbearia.domain.model.produto.Produto;
+import com.barbearia.domain.model.produto.ProdutoId;
 import com.barbearia.domain.repository.ProdutoRepository;
 import com.barbearia.infrastructure.entity.CategoriaEntity;
 import com.barbearia.infrastructure.entity.ProdutoEntity;

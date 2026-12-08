@@ -1,4 +1,4 @@
-package com.barbearia.domain.entity.produto;
+package com.barbearia.domain.model.categoria;
 
 import java.util.Objects;
 import java.util.UUID;
@@ -6,13 +6,13 @@ import java.util.UUID;
 import jakarta.persistence.Embeddable;
 
 @Embeddable
-public record ProdutoId(UUID valor) {
+public record CategoriaId(UUID valor) {
 
-    public ProdutoId {
+    public CategoriaId {
         Objects.requireNonNull(valor, "ID não pode ser nulo");
     }
 	
-	public ProdutoId() {
+	public CategoriaId() {
 		this(UUID.randomUUID());
 	}
 }

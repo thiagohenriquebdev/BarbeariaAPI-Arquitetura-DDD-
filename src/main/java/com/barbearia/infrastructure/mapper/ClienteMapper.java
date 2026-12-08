@@ -2,19 +2,12 @@ package com.barbearia.infrastructure.mapper;
 
 import org.springframework.stereotype.Component;
 
-import com.barbearia.domain.entity.cliente.Cliente;
-import com.barbearia.domain.entity.cliente.ClienteId;
-import com.barbearia.infrastructure.entity.AtendimentoEntity;
+import com.barbearia.domain.model.cliente.Cliente;
+import com.barbearia.domain.model.cliente.ClienteId;
 import com.barbearia.infrastructure.entity.ClienteEntity;
 
 @Component
 public class ClienteMapper {
-	
-	private final AtendimentoMapper atendimentoMapper;
-
-	ClienteMapper(AtendimentoMapper atendimentoMapper) {
-		this.atendimentoMapper = atendimentoMapper;
-	}
 
 	public ClienteEntity toEntity(Cliente cliente) {
 		
