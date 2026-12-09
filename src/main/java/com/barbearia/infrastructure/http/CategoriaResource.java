@@ -11,29 +11,33 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.barbearia.application.dto.request.CategoriaRequest;
 import com.barbearia.application.dto.response.CategoriaResponse;
-import com.barbearia.application.service.CategoriaService;
-import com.barbearia.domain.model.categoria.Categoria;
+import com.barbearia.application.usecase.categoria.AdicionarCategoria;
+import com.barbearia.application.usecase.categoria.MostrarTodasCategoria;
 
 @RestController
 @RequestMapping ("/categoria")
 public class CategoriaResource {
 	
-	private final CategoriaService service;
+	private final MostrarTodasCategoria mostrarTodasCategoria;
+	private final AdicionarCategoria adicionarCategoria;
 
-	public CategoriaResource(CategoriaService service) {
+
+	public CategoriaResource(MostrarTodasCategoria mostrarTodasCategoria,
+			AdicionarCategoria adicionarCategoria) {
 		super();
-		this.service = service;
+		this.mostrarTodasCategoria = mostrarTodasCategoria;
+		this.adicionarCategoria = adicionarCategoria;
 	}
-	
+
 	@GetMapping
 	public ResponseEntity<List<CategoriaResponse>> findAll() {
-		return ResponseEntity.ok().body(service.findAll());
+		return ResponseEntity.ok().body(mostrarTodasCategoria.findAll());
 	}
 	
 	@PostMapping
-	public ResponseEntity<Categoria> insert(@RequestBody CategoriaRequest obj) {
+	public ResponseEntity<CategoriaResponse> insert(@RequestBody CategoriaRequest obj) {
 	
-		return ResponseEntity.ok().body(service.insert(obj));
+		return ResponseEntity.ok().body(adicionarCategoria.salvar(obj));
 
 	}
 }

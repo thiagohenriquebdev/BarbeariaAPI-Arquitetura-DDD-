@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.barbearia.domain.model.cliente.Cliente;
+import com.barbearia.application.dto.response.ClienteResponse;
 import com.barbearia.domain.repository.ClienteRepository;
 
 @Service
@@ -17,8 +17,8 @@ public class MostrarTodosClientes {
 		this.repository = repository;
 	}
 	
-	public List<Cliente> findAll() {
-		return repository.findAll();
-	}
-
+	public List<ClienteResponse> findAll() {
+		return repository.findAll().stream()
+				.map(ClienteResponse::from).toList();
+		}
 }

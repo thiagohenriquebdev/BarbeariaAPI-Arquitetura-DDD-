@@ -1,7 +1,6 @@
 package com.barbearia.application.usecase.cliente;
 
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import com.barbearia.application.dto.request.ClienteRequest;
 import com.barbearia.application.dto.response.AtendimentoResponse;
@@ -25,13 +24,17 @@ public class CadastrarCliente {
 	}
 	
 	@Transactional
-	public AtendimentoResponse insert(@RequestBody ClienteRequest obj) {
+	public AtendimentoResponse insert(ClienteRequest obj) {
 		
 		Cliente cliente = clienteRepository.insert(new Cliente(obj.nome()));
 		
 		Atendimento atendimento = atendimentoRepository.salvar(new Atendimento(cliente.getId()));
 		
-		return new AtendimentoResponse(atendimento.getId().id(), cliente.getNome(),atendimento.getDataChegada());
+		return new AtendimentoResponse(atendimento.getId().id()
+				, cliente.getNome()
+				,atendimento.getDataChegada()
+				,atendimento.getDataAtendimento()
+				,atendimento.getTerminioAtendimento());
 	}
 
 }

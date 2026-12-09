@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -14,7 +15,6 @@ import com.barbearia.application.dto.response.AtendimentoResponse;
 import com.barbearia.application.usecase.atendimento.ChamarProximo;
 import com.barbearia.application.usecase.atendimento.MostrarTodosAtendimento;
 import com.barbearia.application.usecase.atendimento.RemoverDaFila;
-import com.barbearia.domain.model.atendimento.Atendimento;
 
 @RestController
 @RequestMapping ("/atendimento")
@@ -35,7 +35,7 @@ public class AtendimentoResource {
 	}
 	
 	@GetMapping
-	public ResponseEntity<List<Atendimento>> findAll() {
+	public ResponseEntity<List<AtendimentoResponse>> findAll() {
 		 return ResponseEntity.ok().body(mostrarTodosAtendimento.findAll());
 	}
 	
@@ -44,7 +44,7 @@ public class AtendimentoResource {
 		return ResponseEntity.ok().body(chamarProximo.chamarProximo());
 	}
 	
-	@PutMapping ("/{id}/cancelar")
+	@DeleteMapping ("/{id}/cancelar")
 	public ResponseEntity<Void> cancelar (@PathVariable UUID id) {
 		removerDaFila.cancelar(id);
 		

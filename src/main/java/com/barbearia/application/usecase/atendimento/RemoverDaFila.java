@@ -9,6 +9,8 @@ import com.barbearia.domain.model.atendimento.Atendimento;
 import com.barbearia.domain.model.atendimento.AtendimentoId;
 import com.barbearia.domain.repository.AtendimentoRepository;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class RemoverDaFila {
 	
@@ -20,7 +22,7 @@ public class RemoverDaFila {
 		this.atendimentoRepository = atendimentoRepository;
 	}
 
-
+	@Transactional
 	public void cancelar (UUID  atendimentoId) {
 		
 		Atendimento atendimento = atendimentoRepository.findById(new AtendimentoId(atendimentoId))

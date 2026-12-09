@@ -11,7 +11,7 @@ public interface AtendimentoRepository {
 	
 	Atendimento salvar(Atendimento atendimento);
 	
-	Atendimento findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento status);
+	Optional<Atendimento> findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento status);
 
 	Optional<Atendimento> findById(AtendimentoId id);
 	

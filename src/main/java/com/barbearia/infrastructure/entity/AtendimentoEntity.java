@@ -5,13 +5,12 @@ import java.util.UUID;
 
 import com.barbearia.domain.enums.StatusAtendimento;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 
@@ -21,9 +20,17 @@ public class AtendimentoEntity {
 
 	@Id
 	private UUID id;
+	
+	
 	private Instant dataChegada;
+	
+	
 	private Instant dataAtendimento;
+	
+	
 	private Instant terminioAtendimento;
+	
+	@Enumerated(EnumType.STRING)
 	private StatusAtendimento statusAtendimento;
 	
 	@ManyToOne

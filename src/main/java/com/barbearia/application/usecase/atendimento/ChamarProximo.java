@@ -12,23 +12,29 @@ import com.barbearia.domain.model.cliente.Cliente;
 import com.barbearia.domain.repository.AtendimentoRepository;
 import com.barbearia.domain.repository.ClienteRepository;
 
+import jakarta.transaction.Transactional;
+
 
 @Service
 public class ChamarProximo {
 
 	private final AtendimentoRepository atendimentoRepository;
 	private final ClienteRepository clienteRepository;
-
-	public ChamarProximo(AtendimentoRepository atendimentoRepository,ClienteRepository clienteRepository) {
-		super();
-		this.atendimentoRepository=atendimentoRepository;
-		this.clienteRepository=clienteRepository;
-	}
 	
+	public ChamarProximo(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {
+		super();
+		this.atendimentoRepository = atendimentoRepository;
+		this.clienteRepository = clienteRepository;
+	}
+
+
+	@Transactional
 	public AtendimentoResponse chamarProximo() {
 		
-		Atendimento atendimento=atendimentoRepository.findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento.AGUARDANDO_FILA);
-				//.orElseThrow(() -> new ApplicationException("Fila Vazia!"));
+		Atendimento atendimento=atendimentoRepository
+				.findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento.AGUARDANDO_FILA)
+				.orElseThrow(() -> new ApplicationException ("Atendimento não encontrado"));
+				
 		
 		
 		Atendimento obj = new Atendimento(
@@ -46,7 +52,11 @@ public class ChamarProximo {
 		 
 
 			
-			return new AtendimentoResponse(entidade.getId().id(),cliente.getNome(),entidade.getDataAtendimento());
+			return new AtendimentoResponse(entidade.getId().id()
+					,cliente.getNome()
+					,entidade.getDataChegada()
+					,entidade.getDataAtendimento()
+					,entidade.getTerminioAtendimento());
 		 
 		 
 	}

@@ -11,21 +11,17 @@ import com.barbearia.domain.model.cliente.ClienteId;
 import com.barbearia.domain.repository.ClienteRepository;
 import com.barbearia.infrastructure.entity.ClienteEntity;
 import com.barbearia.infrastructure.mapper.ClienteMapper;
-import com.barbearia.infrastructure.repository.atendimento.AtendimentoJpaRepository;
 
 @Repository
 public class ClienteRepositoryEmpl implements ClienteRepository {
 
 	private final ClienteJpaRepository clienteRepository;
 	private final ClienteMapper clienteMapper;
-	private final AtendimentoJpaRepository atendimentoJpaRepository;
 
-	public ClienteRepositoryEmpl(ClienteJpaRepository clienteRepository, ClienteMapper clienteMapper,
-			AtendimentoJpaRepository atendimentoJpaRepository) {
+	public ClienteRepositoryEmpl(ClienteJpaRepository clienteRepository, ClienteMapper clienteMapper) {
 		super();
 		this.clienteRepository = clienteRepository;
 		this.clienteMapper = clienteMapper;
-		this.atendimentoJpaRepository=atendimentoJpaRepository;
 	}
 
 	@Override

@@ -39,11 +39,11 @@ public class AtendimentoRepositoryEmpl implements AtendimentoRepository {
 	}
 
     @Override
-    public Atendimento findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento status) {
+    public Optional<Atendimento> findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento status) {
         return atendimentoJpaRepository
                 .findFirstByStatusAtendimentoOrderByDataChegadaAsc(status)   
-                .map(atendimentoMapper::toDomain)                            
-                .orElse(null);                                               
+                .map(atendimentoMapper::toDomain);                          
+                                                               
     }
 	
 
