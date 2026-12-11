@@ -1,7 +1,5 @@
 package com.barbearia.application.usecase.atendimento;
 
-import java.time.Instant;
-
 import org.springframework.stereotype.Service;
 
 import com.barbearia.application.dto.response.AtendimentoResponse;
@@ -33,31 +31,16 @@ public class ChamarProximo {
 		
 		Atendimento atendimento=atendimentoRepository
 				.findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento.AGUARDANDO_FILA)
-				.orElseThrow(() -> new ApplicationException ("Atendimento não encontrado"));
+				.orElseThrow(() -> new ApplicationException ("Nenhum cliente na fila"));				
+		
+		atendimento.iniciarAtendimento();	
 				
-		
-		
-		Atendimento obj = new Atendimento(
-				atendimento.getId(),
-				atendimento.getClienteId(),
-				atendimento.getDataChegada(),
-				Instant.now(),
-				null,
-				StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO);
-		
 		Cliente cliente = clienteRepository.findById(atendimento.getClienteId())
-				.orElseThrow(() -> new ApplicationException("Id Null!")); 
+				.orElseThrow(() -> new ApplicationException("Cliente não encontrado")); 
 		
-		 Atendimento entidade =atendimentoRepository.salvar(obj);
-		 
-
-			
-			return new AtendimentoResponse(entidade.getId().id()
-					,cliente.getNome()
-					,entidade.getDataChegada()
-					,entidade.getDataAtendimento()
-					,entidade.getTerminioAtendimento());
-		 
+		 Atendimento entidade =atendimentoRepository.salvar(atendimento);
+		 		
+			return  AtendimentoResponse.from(entidade, cliente); 
 		 
 	}
 }

@@ -83,15 +83,43 @@ public class Atendimento {
 		this.statusAtendimento = statusAtendimento;
 	}
 	
-	public void AdicionarProduto(ProdutoId produtoId,int quantidade ,double valor_unitario) {
-		
-		items.add(new ItemAtendimento(produtoId, quantidade, valor_unitario));
-		
+	public void adicionarProduto(ProdutoId produtoId,int quantidade ,double valor_unitario) {
+		if (quantidade <= 0) {
+			throw new DomainException("Produto Adicionado!");
+		}
+		if (valor_unitario >= 0 && valor_unitario <=0) {
+			throw new DomainException("Valor Adicionado !");
+		}
+		if (statusAtendimento !=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO &&
+				statusAtendimento !=StatusAtendimento.AGUARDANDO_FILA) {
+			throw new DomainException("So e Possivel Adicionar Produto em Cliente em Andamento ou Na Fila");
+		}
+		items.add(new ItemAtendimento(produtoId, quantidade, valor_unitario));	
+	}
+	
+	public void iniciarAtendimento() {
+		if (statusAtendimento != StatusAtendimento.AGUARDANDO_FILA) {
+			throw new DomainException("So e Possivel Chamar Cliente que esta na Fila!");
+		}
+		this.statusAtendimento=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO;
+		this.dataAtendimento=Instant.now();
+	}
+	
+	public void finalizar() {
+		if (statusAtendimento != StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO) {
+			throw new DomainException("So e Possivel Finalizar Atendimento em Andamento");
+		}
+		this.statusAtendimento=statusAtendimento.ATENDIMENTO_FINALIZADO;
+		this.terminioAtendimento=Instant.now();
+				
 	}
 	
 	public void cancelar() {
 		if(statusAtendimento != StatusAtendimento.AGUARDANDO_FILA) {
 		 throw new  DomainException("So Pode Cancelar quem esta na fila");
+		}
+		if(!items.isEmpty()) {
+			throw new DomainException("So Pode Cancelar Clientes que Nao Contem Produtos Consumidos!");
 		}
 		
 		this.statusAtendimento=StatusAtendimento.CANCELADO;

@@ -4,7 +4,7 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
-import com.barbearia.application.dto.request.ProdutoRequest;
+import com.barbearia.application.dto.request.CadastrarProdutoRequest;
 import com.barbearia.application.dto.response.ProdutoResponse;
 import com.barbearia.application.exception.ApplicationException;
 import com.barbearia.domain.model.categoria.Categoria;
@@ -28,7 +28,7 @@ public class AlterarProduto {
 	}
 	
 	@Transactional
-	public ProdutoResponse update(UUID id, ProdutoRequest obj) {
+	public ProdutoResponse update(UUID id, CadastrarProdutoRequest obj) {
 		
 		Produto produto = produtoRepository.findById(new ProdutoId(id))
 				.orElseThrow(() -> new ApplicationException("ID Null"));

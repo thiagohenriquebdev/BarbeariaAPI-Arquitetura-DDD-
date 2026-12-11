@@ -2,7 +2,7 @@ package com.barbearia.application.usecase.produto;
 
 import org.springframework.stereotype.Service;
 
-import com.barbearia.application.dto.request.ProdutoRequest;
+import com.barbearia.application.dto.request.CadastrarProdutoRequest;
 import com.barbearia.application.dto.response.ProdutoResponse;
 import com.barbearia.domain.exception.DomainException;
 import com.barbearia.domain.model.categoria.Categoria;
@@ -12,19 +12,19 @@ import com.barbearia.domain.repository.CategoriaRepository;
 import com.barbearia.domain.repository.ProdutoRepository;
 
 @Service
-public class AdicionarProduto {
+public class CadastrarProduto {
 	
 	
 	private final ProdutoRepository produtoRepository;
 	private final CategoriaRepository categoriaRepository;
 
-	public AdicionarProduto(ProdutoRepository produtoRepository,CategoriaRepository categoriaRepository) {
+	public CadastrarProduto(ProdutoRepository produtoRepository,CategoriaRepository categoriaRepository) {
 		super();
 		this.produtoRepository = produtoRepository;
 		this.categoriaRepository=categoriaRepository;
 	}
 	
-	public ProdutoResponse salvar(ProdutoRequest obj) {
+	public ProdutoResponse salvar(CadastrarProdutoRequest obj) {
 		
 		Produto produto =new Produto(
 				obj.nome(),

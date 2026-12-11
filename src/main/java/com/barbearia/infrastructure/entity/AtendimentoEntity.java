@@ -98,8 +98,6 @@ public class AtendimentoEntity {
 	public void setClienteEntity(ClienteEntity cliente) {
 		this.cliente = cliente;
 	}
-	
-	
-	
+
 	
 }

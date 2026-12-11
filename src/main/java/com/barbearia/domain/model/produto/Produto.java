@@ -1,5 +1,6 @@
 package com.barbearia.domain.model.produto;
 
+import com.barbearia.domain.exception.DomainException;
 import com.barbearia.domain.exception.ProdutoException;
 import com.barbearia.domain.model.categoria.CategoriaId;
 
@@ -18,8 +19,6 @@ public class Produto {
 		this(new ProdutoId(),nome,valor,quantidade,categoriaId);
 	}
 
-
-
 	public Produto(ProdutoId id,String nome,double valor , int quantidade,CategoriaId categoriaId) {
 		super();
 		
@@ -35,8 +34,8 @@ public class Produto {
 			throw new ProdutoException("Valor do produto nao pode ser negativo ou menor que 0.00");
 		}
 		
-		if (quantidade <=0) {
-			throw new ProdutoException("Quantidade nao pode ser negativo ou menor que 0.00");
+		if (quantidade < 0) {
+			throw new ProdutoException("Quantidade nao pode ser negativo ou menor que 0");
 		}
 		
 		this.id =id;
@@ -45,8 +44,6 @@ public class Produto {
 		this.quantidade=quantidade;
 		this.categoriaId = categoriaId;
 	}
-	
-	
 
 	public ProdutoId getId() {
 		return id;
@@ -84,10 +81,18 @@ public class Produto {
 		return categoriaId;
 	}
 
-
-
 	public void setCategoriaId(CategoriaId categoriaId) {
 		this.categoriaId = categoriaId;
+	
 	}
-
+	
+	public void baixarEstoque(int quantidade) {
+		if (quantidade <= 0 ) {
+			throw new  DomainException("Quantidade tem que ser maior que 0 !");
+		}
+		if(quantidade > this.quantidade) {
+			throw new DomainException("Quantidade insuficiente");
+		}
+		this.quantidade-=quantidade;
+	}
 }

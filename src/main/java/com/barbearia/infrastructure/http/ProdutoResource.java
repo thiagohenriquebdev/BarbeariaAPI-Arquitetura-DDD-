@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.barbearia.application.dto.request.ProdutoRequest;
+import com.barbearia.application.dto.request.CadastrarProdutoRequest;
 import com.barbearia.application.dto.response.ProdutoResponse;
-import com.barbearia.application.usecase.produto.AdicionarProduto;
+import com.barbearia.application.usecase.produto.CadastrarProduto;
 import com.barbearia.application.usecase.produto.BuscarProduto;
 import com.barbearia.application.usecase.produto.MostrarTodosProduto;
 
@@ -24,13 +24,13 @@ public class ProdutoResource {
 
 	private final MostrarTodosProduto mostrarTodosProduto;
 	private final BuscarProduto buscarProduto;
-	private final AdicionarProduto adicionarProduto;
+	private final CadastrarProduto cadastrarProduto;
 
-	public ProdutoResource(MostrarTodosProduto mostrarTodosProduto,BuscarProduto buscarProduto,AdicionarProduto adicionarProduto) {
+	public ProdutoResource(MostrarTodosProduto mostrarTodosProduto,BuscarProduto buscarProduto,CadastrarProduto cadastrarProduto) {
 		super();
 		this.mostrarTodosProduto = mostrarTodosProduto;
 		this.buscarProduto = buscarProduto;
-		this.adicionarProduto =adicionarProduto;
+		this.cadastrarProduto =cadastrarProduto;
 	}
 
 	@GetMapping
@@ -45,8 +45,8 @@ public class ProdutoResource {
 	}
 	
 	@PostMapping
-	public ResponseEntity<ProdutoResponse> salvar(@RequestBody ProdutoRequest obj) {	
-		return ResponseEntity.ok().body(adicionarProduto.salvar(obj));	
+	public ResponseEntity<ProdutoResponse> salvar(@RequestBody CadastrarProdutoRequest obj) {	
+		return ResponseEntity.ok().body(cadastrarProduto.salvar(obj));	
 	}
 	
 
