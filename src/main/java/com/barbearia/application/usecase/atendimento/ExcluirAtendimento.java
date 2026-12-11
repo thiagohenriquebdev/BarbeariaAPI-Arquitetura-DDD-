@@ -32,7 +32,7 @@ public class ExcluirAtendimento {
 	public void excluirAtendimento(UUID atendimentoId) {
 		
 		Atendimento atendimento = atendimentoRepository.findById(new AtendimentoId(atendimentoId))
-				.orElseThrow(() -> new ApplicationException("Atendimento Nao Encontrado"));
+				.orElseThrow(() -> new ApplicationException("Atendimento Não Encontrado"));
 		
 		atendimento.excluirAtendimento();
 		

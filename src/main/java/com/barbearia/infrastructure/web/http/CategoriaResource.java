@@ -1,4 +1,4 @@
-package com.barbearia.infrastructure.http;
+package com.barbearia.infrastructure.web.http;
 
 import java.util.List;
 

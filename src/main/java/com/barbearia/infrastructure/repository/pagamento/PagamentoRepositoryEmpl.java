@@ -33,7 +33,7 @@ public class PagamentoRepositoryEmpl implements PagamentoRepository {
 		UUID atendimentoId = obj.getAtendimentoId().id();
 		
 		AtendimentoEntity entity = atendimentoJpaRepository.findById(atendimentoId)
-				.orElseThrow(() -> new InfrastructureException("Atendimento Nao Encontrado"));
+				.orElseThrow(() -> new InfrastructureException("Atendimento Não Encontrado"));
 		
 		PagamentoEntity pagamentoEntity=mapper.toEntity(obj, entity);
 		

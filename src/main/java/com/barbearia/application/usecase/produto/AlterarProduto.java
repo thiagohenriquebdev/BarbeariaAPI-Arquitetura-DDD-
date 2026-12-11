@@ -31,10 +31,10 @@ public class AlterarProduto {
 	public ProdutoResponse update(UUID id, CadastrarProdutoRequest obj) {
 		
 		Produto produto = produtoRepository.findById(new ProdutoId(id))
-				.orElseThrow(() -> new ApplicationException("ID Null"));
+				.orElseThrow(() -> new ApplicationException("Produto não encontrado"));
 		
 		Categoria categoria = categoriaRepository.findById(produto.getCategoriaId())
-				.orElseThrow(() -> new ApplicationException("ID Null"));
+				.orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
 		
 		produto.setNome(obj.nome());
 		produto.setQuantidade(obj.quantidade());

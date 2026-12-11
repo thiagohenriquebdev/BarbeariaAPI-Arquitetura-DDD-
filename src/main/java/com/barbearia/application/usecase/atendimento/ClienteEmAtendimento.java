@@ -29,7 +29,7 @@ public class ClienteEmAtendimento {
 				.orElseThrow(() -> new ApplicationException("Nenhum Cliente em Atendimento"));
 		
 		Cliente cliente = clienteRepository.findById(atendimento.getClienteId())
-				.orElseThrow(() -> new ApplicationException("Cliente Com Nome Null!!!"));
+				.orElseThrow(() -> new ApplicationException("Cliente não encontrado"));
 		
 		return AtendimentoResponse.from(atendimento, cliente);
 	}

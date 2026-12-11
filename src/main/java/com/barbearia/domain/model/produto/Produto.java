@@ -1,7 +1,6 @@
 package com.barbearia.domain.model.produto;
 
 import com.barbearia.domain.exception.DomainException;
-import com.barbearia.domain.exception.ProdutoException;
 import com.barbearia.domain.model.categoria.CategoriaId;
 
 public class Produto {
@@ -23,19 +22,19 @@ public class Produto {
 		super();
 		
 		if (nome == null || nome.isBlank()) {
-			throw new ProdutoException("Nome Nao Pode Ser Nullo !!!");
+			throw new DomainException("Nome Nao Pode Ser Nullo !!!");
 		}
 		
 		if (categoriaId == null) {
-			throw new ProdutoException("Categoria e Obrigatorio !!!");
+			throw new DomainException("Categoria e Obrigatorio !!!");
 		}
 		
 		if (valor <= 0) {
-			throw new ProdutoException("Valor do produto nao pode ser negativo ou menor que 0.00");
+			throw new DomainException("Valor do produto nao pode ser negativo ou menor que 0.00");
 		}
 		
 		if (quantidade < 0) {
-			throw new ProdutoException("Quantidade nao pode ser negativo ou menor que 0");
+			throw new DomainException("Quantidade nao pode ser negativo ou menor que 0");
 		}
 		
 		this.id =id;

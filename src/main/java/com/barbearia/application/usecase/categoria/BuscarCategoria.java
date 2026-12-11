@@ -23,7 +23,7 @@ public class BuscarCategoria {
 	public CategoriaResponse findById(UUID id) {
 		
 		 Categoria categoria =categoriaRepository
-				 .findById(new CategoriaId(id)).orElseThrow(() -> new ApplicationException("ID Null"));
+				 .findById(new CategoriaId(id)).orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
 		 
 		 return CategoriaResponse.from(categoria);
 	}

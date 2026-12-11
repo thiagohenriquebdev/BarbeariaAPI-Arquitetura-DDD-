@@ -38,10 +38,10 @@ public class TerminarAtendimento {
 		
 		Atendimento atendimento = atendimentoRepository.
 				findById(new AtendimentoId(id))
-				.orElseThrow(() -> new ApplicationException("Atendimento Nao Encontrado"));
+				.orElseThrow(() -> new ApplicationException("Atendimento Não Encontrado"));
 		
 		Cliente cliente = clienteRepository.findById(new ClienteId(atendimento.getClienteId().id()))
-				.orElseThrow(() -> new ApplicationException("Cliente Nao Encontrado"));
+				.orElseThrow(() -> new ApplicationException("Cliente Não Encontrado"));
 		
 		atendimento.finalizar();
 		

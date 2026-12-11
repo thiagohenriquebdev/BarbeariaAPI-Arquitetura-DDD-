@@ -28,7 +28,7 @@ public class MostrarTodosAtendimento {
 				.map(atendimento -> {
 					Cliente cliente = clienteRepository
 							.findById(atendimento.getClienteId())
-							.orElseThrow(()-> new ApplicationException("Cliente Nao Encontrado"));
+							.orElseThrow(()-> new ApplicationException("Cliente Não Encontrado"));
 					
 					return AtendimentoResponse.from(atendimento, cliente);
 				})

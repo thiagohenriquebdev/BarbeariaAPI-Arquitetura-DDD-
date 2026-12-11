@@ -27,7 +27,7 @@ public class MostrarTodosProduto {
 				.stream()
 				.map(produto -> {
 					Categoria categoria = categoriaRepository.findById(produto.getCategoriaId())
-							.orElseThrow(() -> new ApplicationException("Categoria Null"));
+							.orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
 					
 					return ProdutoResponse.from(produto, categoria);
 				})

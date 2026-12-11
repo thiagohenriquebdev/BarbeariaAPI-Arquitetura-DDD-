@@ -85,10 +85,10 @@ public class Atendimento {
 	
 	public void adicionarProduto(ProdutoId produtoId,int quantidade ,double valor_unitario) {
 		if (quantidade <= 0) {
-			throw new DomainException("Produto Adicionado!");
+			throw new DomainException("Quantidade Tem Que Ser Maior Que 0");
 		}
-		if (valor_unitario >= 0 && valor_unitario <=0) {
-			throw new DomainException("Valor Adicionado !");
+		if (valor_unitario <= 0) {
+			throw new DomainException("Valor Nao Pode Ser Menor Que 0");
 		}
 		if (statusAtendimento !=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO &&
 				statusAtendimento !=StatusAtendimento.AGUARDANDO_FILA) {

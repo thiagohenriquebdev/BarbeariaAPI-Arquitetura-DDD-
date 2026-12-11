@@ -37,10 +37,10 @@ public class AdicionarAoAtendimento {
 	public AtendimentoResponse adicionar(UUID atendimentoId, AdicionarAoAtendimentoRequest request) {
 
 		Atendimento atendimento = atendimentoRepository.findById(new AtendimentoId(atendimentoId))
-				.orElseThrow(() -> new ApplicationException("Nenhum Cliente em Atendimento"));
+				.orElseThrow(() -> new ApplicationException("Atendimento não encontrado"));
 
 		Produto produto = produtoRepository.findById(new ProdutoId(request.produtoId()))
-				.orElseThrow(() -> new ApplicationException("Nenhum Produto Encontrado"));
+				.orElseThrow(() -> new ApplicationException("Produto não encontrado"));
 
 
 
@@ -53,7 +53,7 @@ public class AdicionarAoAtendimento {
 		Atendimento salvo = atendimentoRepository.salvar(atendimento);
 
 		Cliente cliente = clienteRepository.findById(salvo.getClienteId())
-				.orElseThrow(() -> new ApplicationException("Nenhum Produto Encontrado"));
+				.orElseThrow(() -> new ApplicationException("Cliente não encontrado"));
 
 		return AtendimentoResponse.from(salvo, cliente);
 	}

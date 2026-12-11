@@ -52,7 +52,7 @@ public class AtendimentoRepositoryEmpl implements AtendimentoRepository {
 		UUID clienteId = atendimento.getClienteId().id(); 
 		
 		ClienteEntity cliente = clienteJpaRepository.findById(clienteId).orElseThrow(()
-				-> new InfrastructureException("null"));
+				-> new InfrastructureException("Cliente Não encontrado"));
 		
 		AtendimentoEntity atendimentoEntity = atendimentoMapper.toEntity(atendimento, cliente);
 		

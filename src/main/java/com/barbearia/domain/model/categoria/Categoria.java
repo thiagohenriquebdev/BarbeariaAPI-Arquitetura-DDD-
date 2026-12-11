@@ -1,8 +1,6 @@
 package com.barbearia.domain.model.categoria;
 
-import java.util.UUID;
-
-import com.barbearia.domain.exception.CategoriaException;
+import com.barbearia.domain.exception.DomainException;
 
 
 public class Categoria {
@@ -14,7 +12,7 @@ public class Categoria {
 
 	public Categoria(CategoriaId id,String nome) {
 		if (nome == null) {
-			throw new CategoriaException("Nome E Obrigatorio!!!");
+			throw new DomainException("Nome E Obrigatorio!!!");
 		}
 		this.id = id;
 		this.nome = nome;

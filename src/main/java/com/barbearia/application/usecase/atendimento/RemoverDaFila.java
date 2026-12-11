@@ -26,7 +26,7 @@ public class RemoverDaFila {
 	public void cancelar (UUID  atendimentoId) {
 		
 		Atendimento atendimento = atendimentoRepository.findById(new AtendimentoId(atendimentoId))
-								.orElseThrow(() -> new ApplicationException("ID e Null"));
+								.orElseThrow(() -> new ApplicationException("Atendimento não encontrado"));
 
 		atendimento.cancelar();
 		atendimentoRepository.salvar(atendimento);

@@ -28,10 +28,10 @@ public class BuscarProduto {
 	public ProdutoResponse findById(UUID id) {
 		
 		Produto produto = produtoRepository
-				.findById(new ProdutoId(id)).orElseThrow(() -> new ApplicationException("ID Null"));
+				.findById(new ProdutoId(id)).orElseThrow(() -> new ApplicationException("Produto não encontrado"));
 		
 		Categoria categoria = categoriaRepository
-				.findById(produto.getCategoriaId()).orElseThrow(() ->  new ApplicationException("ID Null"));
+				.findById(produto.getCategoriaId()).orElseThrow(() ->  new ApplicationException("Categoria não encontrada"));
 		
 		return ProdutoResponse.from(produto, categoria);
 	}

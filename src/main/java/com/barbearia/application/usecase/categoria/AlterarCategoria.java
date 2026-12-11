@@ -23,7 +23,8 @@ public class AlterarCategoria {
 	@Transactional
 	public CategoriaResponse update(CategoriaId id,CategoriaResponse obj) {
 		
-		 Categoria categoria = categoriaRepository.findById(id).orElseThrow(() -> new ApplicationException("ID NULL"));
+		 Categoria categoria = categoriaRepository
+				 .findById(id).orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
 		
 		 categoria.setNome(obj.nome());
 		
