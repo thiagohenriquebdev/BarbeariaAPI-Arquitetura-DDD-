@@ -46,7 +46,6 @@ public class AtendimentoRepositoryEmpl implements AtendimentoRepository {
                                                                
     }
 	
-
 	@Override
 	public Atendimento salvar(Atendimento atendimento) {
 		
@@ -65,6 +64,12 @@ public class AtendimentoRepositoryEmpl implements AtendimentoRepository {
 	@Override
 	public Optional<Atendimento> findById(AtendimentoId id) {
 		return atendimentoJpaRepository.findById(id.id()).map(atendimentoMapper::toDomain);	 
+	}
+	
+	@Override
+	public void remove(AtendimentoId atendimentoId) {
+
+		atendimentoJpaRepository.deleteById(atendimentoId.id());
 	}
 	
 	

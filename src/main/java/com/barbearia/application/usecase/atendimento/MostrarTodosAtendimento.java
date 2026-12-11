@@ -32,8 +32,7 @@ public class MostrarTodosAtendimento {
 					
 					return AtendimentoResponse.from(atendimento, cliente);
 				})
-				.toList();
-				
+				.toList();		
 	}
 
 }

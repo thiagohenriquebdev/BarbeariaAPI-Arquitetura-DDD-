@@ -125,6 +125,14 @@ public class Atendimento {
 		this.statusAtendimento=StatusAtendimento.CANCELADO;
 	}
 	
+	public void excluirAtendimento() {
+		if (!items.isEmpty()) {
+			throw new DomainException("E Possivel Excluir Atendimento Somente sem Produtos Adicionados.");
+		}
+		
+		
+	}
+	
 	public List<ItemAtendimento> getItems() {
 		return items;
 	}

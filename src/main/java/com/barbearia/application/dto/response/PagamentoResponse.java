@@ -26,7 +26,6 @@ Instant terminioAtendimento ){
 				pagamento.getValorTotal(),
 				pagamento.getFormaPagamento(),
 				pagamento.getStatusPagamento(),
-				atendimento.getTerminioAtendimento());	
-			
+				atendimento.getTerminioAtendimento());		
 	}
 }

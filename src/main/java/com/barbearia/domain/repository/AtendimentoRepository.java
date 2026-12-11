@@ -16,4 +16,6 @@ public interface AtendimentoRepository {
 	Optional<Atendimento> findById(AtendimentoId id);
 	
 	List<Atendimento> findAll();
+	
+	void remove(AtendimentoId id);
 }
