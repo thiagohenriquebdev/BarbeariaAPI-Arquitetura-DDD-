@@ -9,7 +9,7 @@ import com.barbearia.domain.model.cliente.ClienteId;
 
 public interface ClienteRepository {
 
-	Cliente insert(Cliente cliente);
+	Cliente salvar(Cliente cliente);
 	
 	Optional<Cliente> findById(ClienteId id);
 	

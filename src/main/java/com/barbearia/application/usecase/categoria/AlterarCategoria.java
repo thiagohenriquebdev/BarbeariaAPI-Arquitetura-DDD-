@@ -1,7 +1,10 @@
 package com.barbearia.application.usecase.categoria;
 
+import java.util.UUID;
+
 import org.springframework.stereotype.Service;
 
+import com.barbearia.application.dto.request.CategoriaRequest;
 import com.barbearia.application.dto.response.CategoriaResponse;
 import com.barbearia.application.exception.ApplicationException;
 import com.barbearia.domain.model.categoria.Categoria;
@@ -21,15 +24,16 @@ public class AlterarCategoria {
 	}
 	
 	@Transactional
-	public CategoriaResponse update(CategoriaId id,CategoriaResponse obj) {
+	public CategoriaResponse alterar(UUID id,CategoriaRequest obj) {
 		
-		 Categoria categoria = categoriaRepository
-				 .findById(id).orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
+		 Categoria entity = categoriaRepository
+				 .findById(new CategoriaId(id)).orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
 		
-		 categoria.setNome(obj.nome());
+		 //regra do dominio = nao aceita nome null e string vazia
+		entity.alterarNome(obj.nome());
 		
-		 categoriaRepository.insert(categoria);
+		 categoriaRepository.salvar(entity);
 		 
-		 return CategoriaResponse.from(categoria);
+		 return CategoriaResponse.from(entity);
 	}
 }

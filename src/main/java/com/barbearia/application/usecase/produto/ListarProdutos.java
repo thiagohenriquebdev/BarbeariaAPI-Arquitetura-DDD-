@@ -11,18 +11,18 @@ import com.barbearia.domain.repository.CategoriaRepository;
 import com.barbearia.domain.repository.ProdutoRepository;
 
 @Service
-public class MostrarTodosProduto {
+public class ListarProdutos {
 	
 	private final ProdutoRepository produtoRepository;
 	private final CategoriaRepository categoriaRepository;
 	
-	public MostrarTodosProduto(ProdutoRepository produtoRepository, CategoriaRepository categoriaRepository) {
+	public ListarProdutos(ProdutoRepository produtoRepository, CategoriaRepository categoriaRepository) {
 		super();
 		this.produtoRepository = produtoRepository;
 		this.categoriaRepository = categoriaRepository;
 	}
 
-	public List<ProdutoResponse> findAll() {
+	public List<ProdutoResponse> listar() {
 		return produtoRepository.findAll()
 				.stream()
 				.map(produto -> {

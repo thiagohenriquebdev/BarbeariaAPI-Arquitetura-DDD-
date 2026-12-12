@@ -25,7 +25,7 @@ public class BuscarProduto {
 	}
 	
 	
-	public ProdutoResponse findById(UUID id) {
+	public ProdutoResponse buscar(UUID id) {
 		
 		Produto produto = produtoRepository
 				.findById(new ProdutoId(id)).orElseThrow(() -> new ApplicationException("Produto não encontrado"));

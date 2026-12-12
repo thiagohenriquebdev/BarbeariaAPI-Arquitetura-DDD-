@@ -1,12 +1,11 @@
 package com.barbearia.application.usecase.pagamento;
 
-import java.util.UUID;
-
 import org.springframework.stereotype.Service;
 
 import com.barbearia.application.dto.request.PagamentoRequest;
-import com.barbearia.application.dto.response.PagamentoResponse;
+import com.barbearia.application.dto.response.FinalizarResponse;
 import com.barbearia.application.exception.ApplicationException;
+import com.barbearia.domain.enums.StatusAtendimento;
 import com.barbearia.domain.model.atendimento.Atendimento;
 import com.barbearia.domain.model.atendimento.AtendimentoId;
 import com.barbearia.domain.model.cliente.Cliente;
@@ -19,13 +18,13 @@ import com.barbearia.domain.repository.PagamentoRepository;
 import jakarta.transaction.Transactional;
 
 @Service
-public class TerminarAtendimento {
+public class FinalizarAtendimento {
 
 	private final PagamentoRepository pagamentoRepository;
 	private final AtendimentoRepository atendimentoRepository;
 	private final ClienteRepository clienteRepository;
 
-	public TerminarAtendimento(PagamentoRepository pagamentoRepository, AtendimentoRepository atendimentoRepository,
+	public FinalizarAtendimento(PagamentoRepository pagamentoRepository, AtendimentoRepository atendimentoRepository,
 			ClienteRepository clienteRepository) {
 		super();
 		this.pagamentoRepository = pagamentoRepository;
@@ -34,11 +33,11 @@ public class TerminarAtendimento {
 	}
 
 	@Transactional
-	public PagamentoResponse finalizarAtendimento(UUID id , PagamentoRequest request) {
+	public FinalizarResponse finalizar(PagamentoRequest request) {
 		
-		Atendimento atendimento = atendimentoRepository.
-				findById(new AtendimentoId(id))
-				.orElseThrow(() -> new ApplicationException("Atendimento Não Encontrado"));
+		Atendimento atendimento=atendimentoRepository
+				.findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO)
+				.orElseThrow(() -> new ApplicationException("Nenhum Cliente EM Atendimento"));
 		
 		Cliente cliente = clienteRepository.findById(new ClienteId(atendimento.getClienteId().id()))
 				.orElseThrow(() -> new ApplicationException("Cliente Não Encontrado"));
@@ -53,9 +52,10 @@ public class TerminarAtendimento {
 
 		Pagamento pagamentoSalvo = pagamentoRepository.salvar(pagamento);
 		Atendimento atendimentoSalvo = atendimentoRepository.salvar(atendimento);
+		Cliente clienteSalvo = clienteRepository.salvar(cliente);
 		
 		
-		return PagamentoResponse.from(pagamentoSalvo, cliente, atendimentoSalvo);
+		return FinalizarResponse.from(atendimentoSalvo, pagamentoSalvo, clienteSalvo);
 		
 	}
 	

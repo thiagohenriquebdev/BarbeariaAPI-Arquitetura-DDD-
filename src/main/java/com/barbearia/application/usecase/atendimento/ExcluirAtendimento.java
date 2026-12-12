@@ -29,7 +29,7 @@ public class ExcluirAtendimento {
 
 
 	@Transactional
-	public void excluirAtendimento(UUID atendimentoId) {
+	public void excluir(UUID atendimentoId) {
 		
 		Atendimento atendimento = atendimentoRepository.findById(new AtendimentoId(atendimentoId))
 				.orElseThrow(() -> new ApplicationException("Atendimento Não Encontrado"));

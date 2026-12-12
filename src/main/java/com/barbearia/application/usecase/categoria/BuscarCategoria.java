@@ -20,7 +20,7 @@ public class BuscarCategoria {
 		this.categoriaRepository = categoriaRepository;
 	}
 	
-	public CategoriaResponse findById(UUID id) {
+	public CategoriaResponse buscar(UUID id) {
 		
 		 Categoria categoria =categoriaRepository
 				 .findById(new CategoriaId(id)).orElseThrow(() -> new ApplicationException("Categoria não encontrada"));

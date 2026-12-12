@@ -13,7 +13,7 @@ public interface CategoriaRepository {
 	
 	List<Categoria> findAll();
 	
-	Categoria insert(Categoria categoria);
+	Categoria salvar(Categoria categoria);
 	
-	void remove (CategoriaId id);
+	void excluir(CategoriaId id);
 }

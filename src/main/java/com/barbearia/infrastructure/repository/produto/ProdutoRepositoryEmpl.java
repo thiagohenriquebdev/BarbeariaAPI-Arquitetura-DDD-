@@ -58,7 +58,7 @@ public class ProdutoRepositoryEmpl implements ProdutoRepository {
 	}
 	
 	@Override
-	public void remove(ProdutoId id) {
+	public void excluir(ProdutoId id) {
 		jpaRepository.deleteById(id.valor());
 	}
 	

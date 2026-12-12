@@ -8,11 +8,11 @@ import com.barbearia.application.dto.response.ClienteResponse;
 import com.barbearia.domain.repository.ClienteRepository;
 
 @Service
-public class MostrarTodosClientes {
+public class ListarClientes {
 	
 	private final ClienteRepository repository;
 
-	public MostrarTodosClientes(ClienteRepository repository) {
+	public ListarClientes(ClienteRepository repository) {
 		super();
 		this.repository = repository;
 	}

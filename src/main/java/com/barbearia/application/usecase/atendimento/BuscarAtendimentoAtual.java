@@ -11,18 +11,18 @@ import com.barbearia.domain.repository.AtendimentoRepository;
 import com.barbearia.domain.repository.ClienteRepository;
 
 @Service
-public class ClienteEmAtendimento {
+public class BuscarAtendimentoAtual {
 
 	private final AtendimentoRepository atendimentoRepository;
 	private final ClienteRepository clienteRepository;
 
-	public ClienteEmAtendimento(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {
+	public BuscarAtendimentoAtual(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {
 		super();
 		this.atendimentoRepository = atendimentoRepository;
 		this.clienteRepository = clienteRepository;
 	}
 
-	public AtendimentoResponse buscarEmAtendimento() {
+	public AtendimentoResponse buscar() {
 		
 		Atendimento atendimento=atendimentoRepository
 				.findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO)

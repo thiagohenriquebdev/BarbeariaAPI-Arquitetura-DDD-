@@ -34,7 +34,7 @@ public class CategoriaRepositoryEmpl implements CategoriaRepository{
 	}
 	
 	@Override
-	public Categoria insert(Categoria obj) {
+	public Categoria salvar(Categoria obj) {
 		
 		CategoriaEntity categoria =mapper.toEntity(obj);
 		
@@ -45,7 +45,7 @@ public class CategoriaRepositoryEmpl implements CategoriaRepository{
 	}
 	
 	@Override
-	public void remove(CategoriaId id) {
+	public void excluir(CategoriaId id) {
 		
 		 repository.deleteById(id.valor());
 		

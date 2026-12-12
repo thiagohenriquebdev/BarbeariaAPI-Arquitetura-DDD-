@@ -21,21 +21,10 @@ public class Produto {
 	public Produto(ProdutoId id,String nome,double valor , int quantidade,CategoriaId categoriaId) {
 		super();
 		
-		if (nome == null || nome.isBlank()) {
-			throw new DomainException("Nome Nao Pode Ser Nullo !!!");
-		}
-		
-		if (categoriaId == null) {
-			throw new DomainException("Categoria e Obrigatorio !!!");
-		}
-		
-		if (valor <= 0) {
-			throw new DomainException("Valor do produto nao pode ser negativo ou menor que 0.00");
-		}
-		
-		if (quantidade < 0) {
-			throw new DomainException("Quantidade nao pode ser negativo ou menor que 0");
-		}
+		if (nome == null || nome.isBlank()) throw new DomainException("Nome Nao Pode Ser Nullo  ou String Vazia !!!");
+		if (categoriaId == null) throw new DomainException("Categoria e Obrigatorio !!!");
+		if (valor <= 0) throw new DomainException("Valor do produto nao pode ser negativo ou menor que 0.00");
+		if (quantidade < 0) throw new DomainException("Quantidade nao pode ser negativo ou menor que 0");
 		
 		this.id =id;
 		this.nome = nome;
@@ -86,12 +75,21 @@ public class Produto {
 	}
 	
 	public void baixarEstoque(int quantidade) {
-		if (quantidade <= 0 ) {
-			throw new  DomainException("Quantidade tem que ser maior que 0 !");
-		}
-		if(quantidade > this.quantidade) {
-			throw new DomainException("Quantidade insuficiente");
-		}
+		if (quantidade <= 0 ) throw new  DomainException("Quantidade tem que ser maior que 0 !");
+		if(quantidade > this.quantidade) throw new DomainException("Quantidade insuficiente");
+		
 		this.quantidade-=quantidade;
+	}
+	
+	public void alterarNome(String nome , int quantidade , double valor) {
+		
+		if (nome == null || nome.isBlank()) throw new DomainException("Nome Nao Pode Ser Nullo  ou String Vazia !!!");
+		if (valor <= 0) throw new DomainException("Valor do produto nao pode ser negativo ou menor que 0.00");	
+		if (quantidade < 0) throw new DomainException("Quantidade nao pode ser negativo ou menor que 0");
+		
+		this.nome=nome;
+		this.quantidade=quantidade;
+		this.valor=valor;
+		
 	}
 }

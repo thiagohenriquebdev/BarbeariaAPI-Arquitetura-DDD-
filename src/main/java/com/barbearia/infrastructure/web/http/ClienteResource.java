@@ -13,7 +13,7 @@ import com.barbearia.application.dto.request.ClienteRequest;
 import com.barbearia.application.dto.response.AtendimentoResponse;
 import com.barbearia.application.dto.response.ClienteResponse;
 import com.barbearia.application.usecase.cliente.CadastrarCliente;
-import com.barbearia.application.usecase.cliente.MostrarTodosClientes;
+import com.barbearia.application.usecase.cliente.ListarClientes;
 
 @RestController
 @RequestMapping ("/cliente")
@@ -21,23 +21,23 @@ public class ClienteResource {
 
 
 	private final CadastrarCliente cadastrarCliente;
-	private final MostrarTodosClientes mostrarTodosClientes;
+	private final ListarClientes listarClientes;
 
-	public ClienteResource(CadastrarCliente cadastrarCliente, MostrarTodosClientes mostrarTodosClientes) {
+	public ClienteResource(CadastrarCliente cadastrarCliente, ListarClientes listarClientes) {
 		super();
 		this.cadastrarCliente = cadastrarCliente;
-		this.mostrarTodosClientes = mostrarTodosClientes;
+		this.listarClientes = listarClientes;
 	}
 
 	@GetMapping
 	public ResponseEntity<List<ClienteResponse>> findAll() {
-		return ResponseEntity.ok().body(mostrarTodosClientes.findAll());
+		return ResponseEntity.ok().body(listarClientes.findAll());
 	}
 	
 	@PostMapping
 	public ResponseEntity<AtendimentoResponse> insert(@RequestBody ClienteRequest obj) {
 		
-		return ResponseEntity.ok().body(cadastrarCliente.insert(obj));
+		return ResponseEntity.ok().body(cadastrarCliente.salvar(obj));
 		
 	}
 	

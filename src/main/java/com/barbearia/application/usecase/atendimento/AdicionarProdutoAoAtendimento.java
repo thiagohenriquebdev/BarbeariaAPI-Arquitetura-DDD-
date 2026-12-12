@@ -4,7 +4,7 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
-import com.barbearia.application.dto.request.AdicionarAoAtendimentoRequest;
+import com.barbearia.application.dto.request.AdicionarProdutoRequest;
 import com.barbearia.application.dto.response.AtendimentoResponse;
 import com.barbearia.application.exception.ApplicationException;
 import com.barbearia.domain.model.atendimento.Atendimento;
@@ -19,13 +19,13 @@ import com.barbearia.domain.repository.ProdutoRepository;
 import jakarta.transaction.Transactional;
 
 @Service
-public class AdicionarAoAtendimento {
+public class AdicionarProdutoAoAtendimento {
 
 	private final ProdutoRepository produtoRepository;
 	private final AtendimentoRepository atendimentoRepository;
 	private final ClienteRepository clienteRepository;
 
-	public AdicionarAoAtendimento(ProdutoRepository produtoRepository, AtendimentoRepository atendimentoRepository,
+	public AdicionarProdutoAoAtendimento(ProdutoRepository produtoRepository, AtendimentoRepository atendimentoRepository,
 			ClienteRepository clienteRepository) {
 		super();
 		this.produtoRepository = produtoRepository;
@@ -34,7 +34,7 @@ public class AdicionarAoAtendimento {
 	}
 
 	@Transactional
-	public AtendimentoResponse adicionar(UUID atendimentoId, AdicionarAoAtendimentoRequest request) {
+	public AtendimentoResponse adicionar(UUID atendimentoId, AdicionarProdutoRequest request) {
 
 		Atendimento atendimento = atendimentoRepository.findById(new AtendimentoId(atendimentoId))
 				.orElseThrow(() -> new ApplicationException("Atendimento não encontrado"));

@@ -14,6 +14,6 @@ public interface ProdutoRepository {
 	
 	Produto salvar(Produto produto);
 	
-	void remove (ProdutoId id);
+	void excluir(ProdutoId id);
 	
 }

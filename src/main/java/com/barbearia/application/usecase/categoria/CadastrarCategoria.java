@@ -8,11 +8,11 @@ import com.barbearia.domain.model.categoria.Categoria;
 import com.barbearia.domain.repository.CategoriaRepository;
 
 @Service
-public class AdicionarCategoria {
+public class CadastrarCategoria {
 	
 	private final CategoriaRepository categoriaRepository;
 
-	public AdicionarCategoria(CategoriaRepository categoriaRepository) {
+	public CadastrarCategoria(CategoriaRepository categoriaRepository) {
 		super();
 		this.categoriaRepository = categoriaRepository;
 	}
@@ -21,7 +21,7 @@ public class AdicionarCategoria {
 		
 		 Categoria categoria = new Categoria(obj.nome());
 		 
-		  categoriaRepository.insert(categoria);
+		  categoriaRepository.salvar(categoria);
 		  
 		  return CategoriaResponse.from(categoria);
 	}

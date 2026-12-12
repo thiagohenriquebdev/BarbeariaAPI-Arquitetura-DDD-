@@ -14,20 +14,20 @@ import jakarta.transaction.Transactional;
 
 
 @Service
-public class ChamarProximo {
+public class ChamarProximoCliente {
 
 	private final AtendimentoRepository atendimentoRepository;
 	private final ClienteRepository clienteRepository;
 	
-	public ChamarProximo(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {
+	public ChamarProximoCliente(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {
 		super();
 		this.atendimentoRepository = atendimentoRepository;
 		this.clienteRepository = clienteRepository;
 	}
 
-
+	// Chama o proximo Cliente Pelo Parametro , AGUARDANDO_FILA + Chegou 1 na fila !!
 	@Transactional
-	public AtendimentoResponse chamarProximo() {
+	public AtendimentoResponse chamar() {
 		
 		Atendimento atendimento=atendimentoRepository
 				.findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento.AGUARDANDO_FILA)

@@ -12,12 +12,12 @@ import com.barbearia.domain.repository.AtendimentoRepository;
 import jakarta.transaction.Transactional;
 
 @Service
-public class RemoverDaFila {
+public class CancelarAtendimento {
 	
 	private final AtendimentoRepository atendimentoRepository;
 	
 
-	public RemoverDaFila(AtendimentoRepository atendimentoRepository) {
+	public CancelarAtendimento(AtendimentoRepository atendimentoRepository) {
 		super();
 		this.atendimentoRepository = atendimentoRepository;
 	}

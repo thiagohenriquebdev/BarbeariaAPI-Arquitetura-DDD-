@@ -12,68 +12,68 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.barbearia.application.dto.request.AdicionarAoAtendimentoRequest;
+import com.barbearia.application.dto.request.AdicionarProdutoRequest;
 import com.barbearia.application.dto.response.AtendimentoResponse;
-import com.barbearia.application.usecase.atendimento.AdicionarAoAtendimento;
-import com.barbearia.application.usecase.atendimento.ChamarProximo;
-import com.barbearia.application.usecase.atendimento.ClienteEmAtendimento;
+import com.barbearia.application.usecase.atendimento.AdicionarProdutoAoAtendimento;
+import com.barbearia.application.usecase.atendimento.BuscarAtendimentoAtual;
+import com.barbearia.application.usecase.atendimento.CancelarAtendimento;
+import com.barbearia.application.usecase.atendimento.ChamarProximoCliente;
 import com.barbearia.application.usecase.atendimento.ExcluirAtendimento;
-import com.barbearia.application.usecase.atendimento.MostrarTodosAtendimento;
-import com.barbearia.application.usecase.atendimento.RemoverDaFila;
+import com.barbearia.application.usecase.atendimento.ListarAtendimentos;
 
 @RestController
 @RequestMapping ("/atendimento")
 public class AtendimentoResource {
 	
-	private final ChamarProximo chamarProximo;
-	private final RemoverDaFila removerDaFila;
-	private final MostrarTodosAtendimento mostrarTodosAtendimento;
-	private final AdicionarAoAtendimento adicionarAoAtendimento;
-	private final ClienteEmAtendimento clienteEmAtendimento;
+	private final ChamarProximoCliente chamarProximoCliente;
+	private final CancelarAtendimento cancelarAtendimento;
+	private final ListarAtendimentos listarAtendimentos;
+	private final AdicionarProdutoAoAtendimento adicionarProdutoAoAtendimento;
+	private final BuscarAtendimentoAtual buscarAtendimentoAtual;
 	private final ExcluirAtendimento excluirAtendimento;
 
-	public AtendimentoResource(ChamarProximo chamarProximo, RemoverDaFila removerDaFila,
-			MostrarTodosAtendimento mostrarTodosAtendimento, AdicionarAoAtendimento adicionarAoAtendimento,
-			ClienteEmAtendimento clienteEmAtendimento, ExcluirAtendimento excluirAtendimento) {
+	public AtendimentoResource(ChamarProximoCliente chamarProximoCliente, CancelarAtendimento cancelarAtendimento,
+			ListarAtendimentos listarAtendimentos, AdicionarProdutoAoAtendimento adicionarProdutoAoAtendimento,
+			BuscarAtendimentoAtual buscarAtendimentoAtual, ExcluirAtendimento excluirAtendimento) {
 		super();
-		this.chamarProximo = chamarProximo;
-		this.removerDaFila = removerDaFila;
-		this.mostrarTodosAtendimento = mostrarTodosAtendimento;
-		this.adicionarAoAtendimento = adicionarAoAtendimento;
-		this.clienteEmAtendimento = clienteEmAtendimento;
+		this.chamarProximoCliente = chamarProximoCliente;
+		this.cancelarAtendimento = cancelarAtendimento;
+		this.listarAtendimentos = listarAtendimentos;
+		this.adicionarProdutoAoAtendimento = adicionarProdutoAoAtendimento;
+		this.buscarAtendimentoAtual = buscarAtendimentoAtual;
 		this.excluirAtendimento = excluirAtendimento;
 	}
 
 	@GetMapping
-	public ResponseEntity<List<AtendimentoResponse>> findAll() {
-		 return ResponseEntity.ok().body(mostrarTodosAtendimento.findAll());
-	}
+	public ResponseEntity<List<AtendimentoResponse>> listar() {
+		 return ResponseEntity.ok().body(listarAtendimentos.listar());
+	}	
 	
-	@GetMapping ("/buscar-atendimento")
-	public ResponseEntity<AtendimentoResponse> buscarEmAtendimento() {
-		return ResponseEntity.ok().body(clienteEmAtendimento.buscarEmAtendimento());
+	@GetMapping ("/atual")
+	public ResponseEntity<AtendimentoResponse> buscar() {
+		return ResponseEntity.ok().body(buscarAtendimentoAtual.buscar());
 	}
 	
 	@PutMapping ("/chamar-proximo")
-	public ResponseEntity<AtendimentoResponse> chamarProximo() {
-		return ResponseEntity.ok().body(chamarProximo.chamarProximo());
+	public ResponseEntity<AtendimentoResponse> chamar() {
+		return ResponseEntity.ok().body(chamarProximoCliente.chamar());
 	}
 	
 	@PutMapping("/{id}/adiciona-produto")
-	public ResponseEntity<AtendimentoResponse> adicionarProduto(@PathVariable UUID id,@RequestBody AdicionarAoAtendimentoRequest request) {
-		return ResponseEntity.ok().body(adicionarAoAtendimento.adicionar(id, request));
+	public ResponseEntity<AtendimentoResponse> adicionar(@PathVariable UUID id,@RequestBody AdicionarProdutoRequest request) {
+		return ResponseEntity.ok().body(adicionarProdutoAoAtendimento.adicionar(id, request));
 	}
 
 	@PutMapping ("/{id}/cancelar")
 	public ResponseEntity<Void> cancelar(@PathVariable UUID id) {
-		removerDaFila.cancelar(id);
+		cancelarAtendimento.cancelar(id);
 		
 		return ResponseEntity.ok().build();
 	}
 	
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> remover(@PathVariable UUID id) {
-		excluirAtendimento.excluirAtendimento(id);
+	public ResponseEntity<Void> excluir(@PathVariable UUID id) {
+		excluirAtendimento.excluir(id);
 		
 		return ResponseEntity.noContent().build();
 	}

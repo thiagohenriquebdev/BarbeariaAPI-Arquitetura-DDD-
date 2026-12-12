@@ -40,7 +40,7 @@ public class ClienteRepositoryEmpl implements ClienteRepository {
 	}
 	
 	@Override
-	public Cliente insert(Cliente cliente) {
+	public Cliente salvar(Cliente cliente) {
 		
 		ClienteEntity entity = clienteMapper.toEntity(cliente);
 		

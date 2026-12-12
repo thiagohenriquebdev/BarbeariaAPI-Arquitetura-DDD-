@@ -4,7 +4,7 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
-import com.barbearia.application.dto.request.CadastrarProdutoRequest;
+import com.barbearia.application.dto.request.ProdutoRequest;
 import com.barbearia.application.dto.response.ProdutoResponse;
 import com.barbearia.application.exception.ApplicationException;
 import com.barbearia.domain.model.categoria.Categoria;
@@ -28,7 +28,7 @@ public class AlterarProduto {
 	}
 	
 	@Transactional
-	public ProdutoResponse update(UUID id, CadastrarProdutoRequest obj) {
+	public ProdutoResponse alterar(UUID id, ProdutoRequest obj) {
 		
 		Produto produto = produtoRepository.findById(new ProdutoId(id))
 				.orElseThrow(() -> new ApplicationException("Produto não encontrado"));
@@ -36,10 +36,9 @@ public class AlterarProduto {
 		Categoria categoria = categoriaRepository.findById(produto.getCategoriaId())
 				.orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
 		
-		produto.setNome(obj.nome());
-		produto.setQuantidade(obj.quantidade());
-		produto.setValor(obj.valor());
-		
+		//Validar Alteração nome vazia e null , quantidade <0 , valor <=0
+		produto.alterarNome(obj.nome(),obj.quantidade(),obj.valor());
+	
 		produtoRepository.salvar(produto);
 		
 		return ProdutoResponse.from(produto, categoria);

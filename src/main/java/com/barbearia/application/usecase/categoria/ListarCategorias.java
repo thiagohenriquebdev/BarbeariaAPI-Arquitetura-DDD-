@@ -8,16 +8,16 @@ import com.barbearia.application.dto.response.CategoriaResponse;
 import com.barbearia.domain.repository.CategoriaRepository;
 
 @Service
-public class MostrarTodasCategoria {
+public class ListarCategorias {
 
 	private final CategoriaRepository categoriaRepository;
 
-	public MostrarTodasCategoria(CategoriaRepository categoriaRepository) {
+	public ListarCategorias(CategoriaRepository categoriaRepository) {
 		super();
 		this.categoriaRepository = categoriaRepository;
 	}
 	
-	public List<CategoriaResponse> findAll() {
+	public List<CategoriaResponse> listar() {
 		return categoriaRepository.findAll()
 				.stream()
 				.map(CategoriaResponse::from)

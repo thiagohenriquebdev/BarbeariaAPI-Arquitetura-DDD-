@@ -130,7 +130,6 @@ public class Atendimento {
 			throw new DomainException("E Possivel Excluir Atendimento Somente sem Produtos Adicionados.");
 		}
 		
-		
 	}
 	
 	public List<ItemAtendimento> getItems() {

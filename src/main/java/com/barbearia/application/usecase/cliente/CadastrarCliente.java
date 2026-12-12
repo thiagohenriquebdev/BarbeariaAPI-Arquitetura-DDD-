@@ -24,9 +24,9 @@ public class CadastrarCliente {
 	}
 	
 	@Transactional
-	public AtendimentoResponse insert(ClienteRequest obj) {
+	public AtendimentoResponse salvar(ClienteRequest obj) {
 		
-		Cliente cliente = clienteRepository.insert(new Cliente(obj.nome()));
+		Cliente cliente = clienteRepository.salvar(new Cliente(obj.nome()));
 		
 		Atendimento atendimento = atendimentoRepository.salvar(new Atendimento(cliente.getId()));
 		

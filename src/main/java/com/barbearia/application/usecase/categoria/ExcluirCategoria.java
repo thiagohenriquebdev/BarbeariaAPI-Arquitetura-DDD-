@@ -1,25 +1,33 @@
 package com.barbearia.application.usecase.categoria;
 
+import java.util.UUID;
+
 import org.springframework.stereotype.Service;
 
+import com.barbearia.application.exception.ApplicationException;
 import com.barbearia.domain.model.categoria.CategoriaId;
 import com.barbearia.domain.repository.CategoriaRepository;
 
 import jakarta.transaction.Transactional;
 
 @Service
-public class RemoverCategoria {
+public class ExcluirCategoria {
 
 	
 	private final CategoriaRepository categoriaRepository;
 
-	public RemoverCategoria(CategoriaRepository categoriaRepository) {
+	public ExcluirCategoria(CategoriaRepository categoriaRepository) {
 		super();
 		this.categoriaRepository = categoriaRepository;
 	}
 	
 	@Transactional
-	public void remover (CategoriaId id) {
-		categoriaRepository.remove(id);
+	public void excluir(UUID id) {
+		
+		categoriaRepository.findById(new CategoriaId(id))
+		.orElseThrow(() -> new ApplicationException("Categoria Não Encontrado"));
+		
+		categoriaRepository.excluir(new CategoriaId(id));
+		
 	}
 }
